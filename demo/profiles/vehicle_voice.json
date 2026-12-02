@@ -1,0 +1,63 @@
+{
+  "id": "vehicle_voice",
+  "name": "车端语音 / 座舱嵌入式",
+  "domain": "embedded",
+  "doc_types": [
+    "PRD",
+    "SWRD",
+    "SWRS",
+    "UI"
+  ],
+  "test_methods": [
+    "正常功能",
+    "边界值",
+    "等价类-无效",
+    "状态迁移",
+    "信号时序",
+    "异常/超时",
+    "前置条件不满足"
+  ],
+  "precondition_template": [
+    "电源模式与网络状态",
+    "依赖服务/ECU状态",
+    "信号初始值",
+    "用户/账号状态"
+  ],
+  "step_style": "每步包含【用户操作】或【信号注入: 信号名=值】，使用CANoe/台架可执行的描述",
+  "expected_style": "每条期望必须可观测：信号值+时间约束、TTS播报原文、HMI界面元素",
+  "required_fields": [
+    "case_id",
+    "title",
+    "req_ids",
+    "priority",
+    "test_method",
+    "preconditions",
+    "steps",
+    "expected"
+  ],
+  "priority_rule": "涉及安全/电源/唤醒=P0；主功能正常流=P1；边界异常=P2；体验类=P3",
+  "export_format": "meter_sphere",
+  "focus": "信号与时序：电源/服务前置 → 语音或信号注入 → 总线信号值 + TTS/HMI + 时间约束",
+  "must_cover_methods": [],
+  "conformance": [
+    {
+      "field": "preconditions",
+      "pattern": "[A-Z]{2,5}_\\w+\\s*=",
+      "desc": "前置条件给出信号初始值（信号名=值）"
+    },
+    {
+      "field": "steps",
+      "pattern": "『|注入|信号|CAN|台架",
+      "desc": "步骤为语音原话『』或信号注入"
+    },
+    {
+      "field": "expected",
+      "pattern": "[A-Z]{2,5}_\\w+|TTS|播报|提示|\\d+\\s*(ms|s|秒)",
+      "desc": "期望可观测：信号值 / TTS 播报 / 时间约束"
+    }
+  ],
+  "extra_rules": [
+    "信号前置条件按层级排序：0-电源 → 1-服务 → 2-请求 → 3-反馈",
+    "期望结果中的时间约束必须引用需求原文数值"
+  ]
+}

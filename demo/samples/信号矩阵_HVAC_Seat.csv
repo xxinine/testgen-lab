@@ -1,0 +1,9 @@
+signal,ecu,bus,values,min,max,default,cycle_ms,layer,description
+BCM_PwrMod,BCM,CAN-Body,"0=OFF;1=ACC;2=ON;3=CRANK",0,3,0,100,0-电源,整车电源模式
+IVI_VoiceSrvSts,IVI,Ethernet,"0=NotReady;1=Ready;2=Fault",0,2,0,200,1-服务,语音服务状态
+VCU_VehSpd,VCU,CAN-PT,km/h,0,250,0,20,1-服务,车速
+BMS_SOC,BMS,CAN-PT,%,0,100,50,100,1-服务,动力电池SOC
+IVI_HVACReq,IVI,CAN-Body,"0=NoReq;1=On;2=Off",0,2,0,event,2-请求,IVI下发空调开关请求
+HVAC_ACSts,HVAC,CAN-Body,"0=Off;1=On",0,1,0,100,3-反馈,空调开关状态
+HVAC_DrvTempSet,HVAC,CAN-Body,℃ step 0.5,16,32,24,100,3-反馈,主驾设定温度
+SCM_DrvSeatHeatLvl,SCM,CAN-Body,"0=Off;1=L1;2=L2;3=L3",0,3,0,100,3-反馈,主驾座椅加热档位

@@ -1,0 +1,226 @@
+{
+  "id": "voice_hvac_seat",
+  "name": "车端语音控制空调与座椅加热",
+  "desc": "语音控制空调与座椅加热（PRD + 信号矩阵 多文件组合）",
+  "profile": "vehicle_voice",
+  "inputs": [
+    "samples/PRD_语音控制空调与座椅加热.md",
+    "samples/信号矩阵_HVAC_Seat.csv"
+  ],
+  "golden_requirements": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-004",
+    "REQ-005"
+  ],
+  "golden_req_order_constraints": [
+    [
+      "REQ-001",
+      "REQ-002"
+    ],
+    [
+      "REQ-002",
+      "REQ-003"
+    ],
+    [
+      "REQ-001",
+      "REQ-004"
+    ],
+    [
+      "REQ-002",
+      "REQ-005"
+    ],
+    [
+      "REQ-004",
+      "REQ-005"
+    ]
+  ],
+  "golden_signal_orders": {
+    "REQ-003": [
+      "BCM_PwrMod",
+      "IVI_VoiceSrvSts",
+      "IVI_HVACReq",
+      "HVAC_ACSts",
+      "HVAC_DrvTempSet"
+    ],
+    "REQ-002": [
+      "BCM_PwrMod",
+      "IVI_VoiceSrvSts",
+      "IVI_HVACReq",
+      "HVAC_ACSts"
+    ]
+  },
+  "golden_points": [
+    {
+      "id": "G01",
+      "req": "REQ-001",
+      "desc": "ON+Ready 唤醒成功且响应≤800ms",
+      "must_contain": [
+        "800ms"
+      ]
+    },
+    {
+      "id": "G02",
+      "req": "REQ-001",
+      "desc": "电源 OFF/ACC 不响应唤醒",
+      "must_contain": [
+        "OFF",
+        "不响应"
+      ]
+    },
+    {
+      "id": "G03",
+      "req": "REQ-001",
+      "desc": "语音服务未就绪提示",
+      "must_contain": [
+        "语音服务启动中"
+      ]
+    },
+    {
+      "id": "G04",
+      "req": "REQ-002",
+      "desc": "关闭态打开空调，1s 内反馈并播报",
+      "must_contain": [
+        "已为您打开空调",
+        "1s"
+      ]
+    },
+    {
+      "id": "G05",
+      "req": "REQ-002",
+      "desc": "已打开再打开不重复下发",
+      "must_contain": [
+        "空调已经打开了"
+      ]
+    },
+    {
+      "id": "G06",
+      "req": "REQ-002",
+      "desc": "2s 未反馈超时播报",
+      "must_contain": [
+        "超时"
+      ]
+    },
+    {
+      "id": "G07",
+      "req": "REQ-002",
+      "desc": "未唤醒时说打开空调不执行",
+      "must_contain": [
+        "REQ-001",
+        "未满足"
+      ]
+    },
+    {
+      "id": "G08",
+      "req": "REQ-003",
+      "desc": "范围内设置温度",
+      "must_contain": [
+        "16",
+        "32",
+        "目标值"
+      ]
+    },
+    {
+      "id": "G09",
+      "req": "REQ-003",
+      "desc": "超上限设为 32 并提示",
+      "must_contain": [
+        "最高温度 32"
+      ]
+    },
+    {
+      "id": "G10",
+      "req": "REQ-003",
+      "desc": "边界值 15/16/32/33",
+      "must_contain": [
+        "边界"
+      ]
+    },
+    {
+      "id": "G11",
+      "req": "REQ-003",
+      "desc": "高一点/低一点步长 1℃",
+      "must_contain": [
+        "1℃"
+      ]
+    },
+    {
+      "id": "G12",
+      "req": "REQ-003",
+      "desc": "空调关闭时调温：先开空调再设温度的信号顺序",
+      "must_contain": [
+        "IVI_HVACReq",
+        "HVAC_ACSts",
+        "HVAC_DrvTempSet"
+      ]
+    },
+    {
+      "id": "G13",
+      "req": "REQ-003",
+      "desc": "超下限设为 16 并提示",
+      "must_contain": [
+        "最低温度"
+      ]
+    },
+    {
+      "id": "G14",
+      "req": "REQ-004",
+      "desc": "未指定档位默认 2 档",
+      "must_contain": [
+        "默认",
+        "2 档"
+      ]
+    },
+    {
+      "id": "G15",
+      "req": "REQ-004",
+      "desc": "档位超出 1~3 不下发",
+      "must_contain": [
+        "仅支持 1 到 3 档"
+      ]
+    },
+    {
+      "id": "G16",
+      "req": "REQ-004",
+      "desc": "SOC<10% 拒绝开启",
+      "must_contain": [
+        "电量过低"
+      ]
+    },
+    {
+      "id": "G17",
+      "req": "REQ-004",
+      "desc": "车速>0 时座椅加热正常",
+      "must_contain": [
+        "车速"
+      ]
+    },
+    {
+      "id": "G18",
+      "req": "REQ-005",
+      "desc": "两条指令均成功合并播报",
+      "must_contain": [
+        "合并播报"
+      ]
+    },
+    {
+      "id": "G19",
+      "req": "REQ-005",
+      "desc": "一条失败另一条仍执行",
+      "must_contain": [
+        "失败",
+        "分别播报"
+      ]
+    },
+    {
+      "id": "G20",
+      "req": "REQ-004",
+      "desc": "SOC 边界 9%/10%",
+      "must_contain": [
+        "10%",
+        "边界"
+      ]
+    }
+  ]
+}

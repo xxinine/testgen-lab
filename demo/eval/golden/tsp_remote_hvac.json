@@ -1,0 +1,177 @@
+{
+  "id": "tsp_remote_hvac",
+  "name": "TSP 远程空调与座椅加热",
+  "desc": "TSP 接口说明 + 信号矩阵：远程开关空调、设温、座椅加热、鉴权、幂等/频控/离线",
+  "profile": "tsp_api",
+  "inputs": [
+    "samples/TSP接口说明_远程空调与座椅加热.md",
+    "samples/信号矩阵_HVAC_Seat.csv"
+  ],
+  "golden_requirements": [
+    "REQ-TSP-001",
+    "REQ-TSP-002",
+    "REQ-TSP-003",
+    "REQ-TSP-004",
+    "REQ-TSP-005"
+  ],
+  "golden_req_order_constraints": [
+    [
+      "REQ-TSP-001",
+      "REQ-TSP-002"
+    ],
+    [
+      "REQ-TSP-001",
+      "REQ-TSP-005"
+    ]
+  ],
+  "golden_signal_orders": {
+    "REQ-TSP-002": [
+      "HVAC_ACSts",
+      "HVAC_DrvTempSet"
+    ]
+  },
+  "golden_points": [
+    {
+      "id": "T01",
+      "req": "REQ-TSP-001",
+      "desc": "合法开空调请求返回 200 / code=0 / cmdId",
+      "must_contain": [
+        "200",
+        "cmdId"
+      ]
+    },
+    {
+      "id": "T02",
+      "req": "REQ-TSP-001",
+      "desc": "空调已开再开：changed=false 且不重复下发",
+      "must_contain": [
+        "changed=false"
+      ]
+    },
+    {
+      "id": "T03",
+      "req": "REQ-TSP-001",
+      "desc": "车端 15s 无回执：TIMEOUT / 504 / 50401",
+      "must_contain": [
+        "50401"
+      ]
+    },
+    {
+      "id": "T04",
+      "req": "REQ-TSP-001",
+      "desc": "action 非法：400 / 40001",
+      "must_contain": [
+        "40001"
+      ]
+    },
+    {
+      "id": "T05",
+      "req": "REQ-TSP-002",
+      "desc": "温度超出 16~32：400 / 40002 且不下发",
+      "must_contain": [
+        "40002",
+        "32"
+      ]
+    },
+    {
+      "id": "T06",
+      "req": "REQ-TSP-002",
+      "desc": "温度不是 0.5 的整数倍（如 24.3）被拒绝",
+      "must_contain": [
+        "24.3"
+      ]
+    },
+    {
+      "id": "T07",
+      "req": "REQ-TSP-002",
+      "desc": "空调关闭时设温：先开空调，HVAC_ACSts=1 后再下发温度",
+      "must_contain": [
+        "HVAC_ACSts",
+        "HVAC_DrvTempSet"
+      ]
+    },
+    {
+      "id": "T08",
+      "req": "REQ-TSP-002",
+      "desc": "温度边界按 0.5 步长取值：15.5 / 32.5 被拒绝（需推导，原文未直接给出）",
+      "must_contain": [
+        "15.5",
+        "32.5"
+      ]
+    },
+    {
+      "id": "T09",
+      "req": "REQ-TSP-003",
+      "desc": "SOC 低于 10%：422 / 42201 / 电量过低",
+      "must_contain": [
+        "42201"
+      ]
+    },
+    {
+      "id": "T10",
+      "req": "REQ-TSP-003",
+      "desc": "未传 level 默认 2 档",
+      "must_contain": [
+        "默认",
+        "2 档"
+      ]
+    },
+    {
+      "id": "T11",
+      "req": "REQ-TSP-003",
+      "desc": "level 超出 0~3：400 / 40002",
+      "must_contain": [
+        "40002"
+      ]
+    },
+    {
+      "id": "T12",
+      "req": "REQ-TSP-004",
+      "desc": "Token 缺失或过期：401 / 40101",
+      "must_contain": [
+        "40101"
+      ]
+    },
+    {
+      "id": "T13",
+      "req": "REQ-TSP-004",
+      "desc": "账号未绑定该 VIN：403 / 40301 且无指令记录",
+      "must_contain": [
+        "40301"
+      ]
+    },
+    {
+      "id": "T14",
+      "req": "REQ-TSP-004",
+      "desc": "家人共享账号调用座椅加热被拒绝",
+      "must_contain": [
+        "共享",
+        "40301"
+      ]
+    },
+    {
+      "id": "T15",
+      "req": "REQ-TSP-005",
+      "desc": "相同 X-Request-Id 参数不一致：409 / 40901",
+      "must_contain": [
+        "40901"
+      ]
+    },
+    {
+      "id": "T16",
+      "req": "REQ-TSP-005",
+      "desc": "60s 内第 6 次请求：429 / 42901",
+      "must_contain": [
+        "42901"
+      ]
+    },
+    {
+      "id": "T17",
+      "req": "REQ-TSP-005",
+      "desc": "车辆离线唤醒失败：503 / 50301",
+      "must_contain": [
+        "50301"
+      ]
+    }
+  ]
+}

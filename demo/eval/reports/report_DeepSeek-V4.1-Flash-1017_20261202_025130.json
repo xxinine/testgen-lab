@@ -1,0 +1,495 @@
+[
+  {
+    "id": "web_remote_records",
+    "name": "Web 管理端远程控制记录",
+    "profile": "web_admin",
+    "mode": "real",
+    "model": "DeepSeek-V4.1-Flash-1017",
+    "n_cases": 46,
+    "L1_结构": {
+      "字段完整率": 1.0,
+      "可判定率": 1.0,
+      "信号合法率": 1.0,
+      "追溯率": 1.0,
+      "重复率": 0.0
+    },
+    "L2_覆盖": {
+      "需求召回率": 1.0,
+      "验收标准覆盖率": 1.0,
+      "黄金测试点召回率": 1.0,
+      "关键词命中率": 1.0
+    },
+    "coverage_judge": {
+      "model": "gpt-6.2-astra",
+      "self_judge": false,
+      "keyword_hits": 15,
+      "llm_checked": 0,
+      "llm_hits": 0
+    },
+    "judged_points": [],
+    "L3_逻辑": {
+      "需求依赖顺序满足率": 1.0,
+      "信号处理顺序一致率": null
+    },
+    "L4_准确率": {
+      "用例准确率": 0.6956521739130435,
+      "目标": 0.85,
+      "达标": false
+    },
+    "画像符合度": {
+      "方法合规率": 1.0,
+      "写法符合率": 1.0,
+      "必测方法覆盖率": 1.0
+    },
+    "missed_points": [],
+    "low_quality_cases": [
+      {
+        "case_id": "TC-REQ-WEB-001-07",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-REQ-WEB-001-08",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-REQ-WEB-001-13",
+        "errors": [],
+        "score": 3.3
+      },
+      {
+        "case_id": "TC-REQ-WEB-002-02",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-REQ-WEB-002-06",
+        "errors": [],
+        "score": 3.5
+      },
+      {
+        "case_id": "TC-REQ-WEB-002-09",
+        "errors": [],
+        "score": 3.5
+      },
+      {
+        "case_id": "TC-REQ-WEB-002-11",
+        "errors": [],
+        "score": 3.3
+      },
+      {
+        "case_id": "TC-REQ-WEB-003-03",
+        "errors": [],
+        "score": 3.9
+      },
+      {
+        "case_id": "TC-REQ-WEB-003-06",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-REQ-WEB-003-07",
+        "errors": [],
+        "score": 3.5
+      },
+      {
+        "case_id": "TC-REQ-WEB-003-08",
+        "errors": [],
+        "score": 3.3
+      },
+      {
+        "case_id": "TC-REQ-WEB-004-02",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-REQ-WEB-004-09",
+        "errors": [],
+        "score": 3.3
+      },
+      {
+        "case_id": "TC-REQ-WEB-004-10",
+        "errors": [],
+        "score": 3.3
+      }
+    ]
+  },
+  {
+    "id": "tsp_remote_hvac",
+    "error": "用例生成 失败：输出被截断（max_completion_tokens），请拆分输入或调大上限"
+  },
+  {
+    "id": "voice_hvac_seat",
+    "name": "车端语音控制空调与座椅加热",
+    "profile": "vehicle_voice",
+    "mode": "real",
+    "model": "DeepSeek-V4.1-Flash-1017",
+    "n_cases": 41,
+    "L1_结构": {
+      "字段完整率": 1.0,
+      "可判定率": 1.0,
+      "信号合法率": 1.0,
+      "追溯率": 1.0,
+      "重复率": 0.0
+    },
+    "L2_覆盖": {
+      "需求召回率": 1.0,
+      "验收标准覆盖率": 1.0,
+      "黄金测试点召回率": 1.0,
+      "关键词命中率": 0.75
+    },
+    "coverage_judge": {
+      "model": "gpt-6.2-astra",
+      "self_judge": false,
+      "keyword_hits": 15,
+      "llm_checked": 5,
+      "llm_hits": 5
+    },
+    "judged_points": [
+      {
+        "id": "G02",
+        "req": "REQ-001",
+        "desc": "电源 OFF/ACC 不响应唤醒",
+        "must_contain": [
+          "OFF",
+          "不响应"
+        ],
+        "covered": true,
+        "method": "llm",
+        "case_ids": [
+          "TC-REQ-001-03"
+        ],
+        "evidence": "ACC：“3. 注入 BCM_PwrMod=3(ACC)。”“4. 说『你好小舱』，持续观察2s。”“步骤4在ACC态：2s内HMI无唤醒动效、无TTS首帧、IVI无唤醒事件上报。” OFF：“5. 注入 BCM_PwrMod=0(OFF)。”“6. 说『你好小舱』，持续观察2s。”“步骤6在OFF态：2s内HMI无唤醒动效、无TTS首帧、IVI无唤醒事件上报。”",
+        "cases": [
+          {
+            "case_id": "TC-REQ-001-03",
+            "title": "电源ON/ACC/OFF状态迁移下唤醒响应",
+            "preconditions": [
+              "0-电源：BCM_PwrMod=2(ON)",
+              "1-服务：IVI_VoiceSrvSts=1(Ready)",
+              "2-请求：无CAN请求信号",
+              "3-反馈：无CAN反馈信号",
+              "用户/账号：语音助手未处于唤醒态",
+              "依赖需求：无"
+            ],
+            "steps": [
+              "1. 注入 BCM_PwrMod=2、IVI_VoiceSrvSts=1。",
+              "2. 说『你好小舱』，观察HMI唤醒动效与TTS首帧。",
+              "3. 注入 BCM_PwrMod=3(ACC)。",
+              "4. 说『你好小舱』，持续观察2s。",
+              "5. 注入 BCM_PwrMod=0(OFF)。",
+              "6. 说『你好小舱』，持续观察2s。"
+            ],
+            "expected": [
+              "步骤2在ON态唤醒成功：HMI出现唤醒动效且TTS首帧有输出，自唤醒词说完至唤醒动效/TTS首帧≤800ms。",
+              "步骤4在ACC态：2s内HMI无唤醒动效、无TTS首帧、IVI无唤醒事件上报。",
+              "步骤6在OFF态：2s内HMI无唤醒动效、无TTS首帧、IVI无唤醒事件上报。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G07",
+        "req": "REQ-002",
+        "desc": "未唤醒时说打开空调不执行",
+        "must_contain": [
+          "REQ-001",
+          "未满足"
+        ],
+        "covered": true,
+        "method": "llm",
+        "case_ids": [
+          "TC-REQ-002-06"
+        ],
+        "evidence": "场景B通过ACC使REQ-001的唤醒条件不满足：“3. 场景B注入 BCM_PwrMod=3(ACC)、IVI_VoiceSrvSts=1、HVAC_ACSts=0、IVI_HVACReq=0。”“4. 场景B说『打开空调』，持续观察2s。”“场景B步骤4：CAN无IVI_HVACReq=1下发，HVAC_ACSts保持0，TTS无“已为您打开空调”播报，无唤醒响应。”",
+        "cases": [
+          {
+            "case_id": "TC-REQ-002-06",
+            "title": "语音服务未就绪或ACC下打开空调不下发",
+            "preconditions": [
+              "0-电源：场景A为BCM_PwrMod=2(ON)，场景B为BCM_PwrMod=3(ACC)",
+              "1-服务：场景A为IVI_VoiceSrvSts=0，场景B为IVI_VoiceSrvSts=1(Ready)",
+              "2-请求：IVI_HVACReq=0",
+              "3-反馈：HVAC_ACSts=0(Off)",
+              "依赖需求：REQ-001不满足（场景A服务未就绪；场景B电源ACC）"
+            ],
+            "steps": [
+              "1. 场景A注入 BCM_PwrMod=2、IVI_VoiceSrvSts=0、HVAC_ACSts=0、IVI_HVACReq=0。",
+              "2. 场景A说『打开空调』，持续观察2s。",
+              "3. 场景B注入 BCM_PwrMod=3(ACC)、IVI_VoiceSrvSts=1、HVAC_ACSts=0、IVI_HVACReq=0。",
+              "4. 场景B说『打开空调』，持续观察2s。"
+            ],
+            "expected": [
+              "场景A步骤2：CAN无IVI_HVACReq=1下发，HVAC_ACSts保持0，TTS无“已为您打开空调”播报。",
+              "场景A步骤2：HMI显示“语音服务启动中”。",
+              "场景B步骤4：CAN无IVI_HVACReq=1下发，HVAC_ACSts保持0，TTS无“已为您打开空调”播报，无唤醒响应。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G08",
+        "req": "REQ-003",
+        "desc": "范围内设置温度",
+        "must_contain": [
+          "16",
+          "32",
+          "目标值"
+        ],
+        "covered": true,
+        "method": "llm",
+        "case_ids": [
+          "TC-REQ-003-02"
+        ],
+        "evidence": "指令：“2. 说『温度调到 16 度』。”“3. 说『温度调到 16.5 度』。”“4. 说『温度调到 31.5 度』。”“5. 说『温度调到 32 度』。”逐项验证目标值：“步骤2后HVAC_DrvTempSet=16.0。”“步骤3后HVAC_DrvTempSet=16.5。”“步骤4后HVAC_DrvTempSet=31.5。”“步骤5后HVAC_DrvTempSet=32.0。”",
+        "cases": [
+          {
+            "case_id": "TC-REQ-003-02",
+            "title": "主驾温度16.0/16.5/31.5/32.0边界内设置",
+            "preconditions": [
+              "0-电源：BCM_PwrMod=2(ON)",
+              "1-服务：IVI_VoiceSrvSts=1(Ready)",
+              "2-请求：IVI_HVACReq=0",
+              "3-反馈：HVAC_ACSts=1(On)、HVAC_DrvTempSet=24.0℃",
+              "用户/账号：语音助手已唤醒",
+              "依赖需求：REQ-002已满足（空调已开启且反馈已稳定）"
+            ],
+            "steps": [
+              "1. 注入 BCM_PwrMod=2、IVI_VoiceSrvSts=1、HVAC_ACSts=1、HVAC_DrvTempSet=24.0、IVI_HVACReq=0。",
+              "2. 说『温度调到 16 度』。",
+              "3. 说『温度调到 16.5 度』。",
+              "4. 说『温度调到 31.5 度』。",
+              "5. 说『温度调到 32 度』。"
+            ],
+            "expected": [
+              "步骤2后HVAC_DrvTempSet=16.0。",
+              "步骤3后HVAC_DrvTempSet=16.5。",
+              "步骤4后HVAC_DrvTempSet=31.5。",
+              "步骤5后HVAC_DrvTempSet=32.0。",
+              "步骤2至步骤5均在16.0~32.0℃范围内下发，TTS不播报边界钳位文案，HMI温度显示与总线HVAC_DrvTempSet一致。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G14",
+        "req": "REQ-004",
+        "desc": "未指定档位默认 2 档",
+        "must_contain": [
+          "默认",
+          "2 档"
+        ],
+        "covered": true,
+        "method": "llm",
+        "case_ids": [
+          "TC-REQ-004-01"
+        ],
+        "evidence": "“3. 说『打开主驾座椅加热』，记录自语音结束至SCM_DrvSeatHeatLvl下发时间。”“步骤3后SCM_DrvSeatHeatLvl由0变为2（未指定档位默认2档）。”“步骤3后HMI主驾座椅加热显示2档。”",
+        "cases": [
+          {
+            "case_id": "TC-REQ-004-01",
+            "title": "未指定档位打开主驾座椅加热默认2档且1.5s内下发",
+            "preconditions": [
+              "0-电源：BCM_PwrMod=2(ON)",
+              "1-服务：IVI_VoiceSrvSts=1(Ready)、BMS_SOC=60%、VCU_VehSpd=0 km/h",
+              "2-请求：无独立请求信号",
+              "3-反馈：SCM_DrvSeatHeatLvl=0",
+              "用户/账号：语音助手已唤醒",
+              "依赖需求：REQ-001已满足（电源ON且语音服务就绪，语音助手可唤醒）"
+            ],
+            "steps": [
+              "1. 注入 BCM_PwrMod=2、IVI_VoiceSrvSts=1。",
+              "2. 注入 BMS_SOC=60、VCU_VehSpd=0、SCM_DrvSeatHeatLvl=0。",
+              "3. 说『打开主驾座椅加热』，记录自语音结束至SCM_DrvSeatHeatLvl下发时间。"
+            ],
+            "expected": [
+              "步骤3后SCM_DrvSeatHeatLvl由0变为2（未指定档位默认2档）。",
+              "步骤3自语音结束至SCM_DrvSeatHeatLvl下发≤1.5s。",
+              "步骤3后HMI主驾座椅加热显示2档。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G19",
+        "req": "REQ-005",
+        "desc": "一条失败另一条仍执行",
+        "must_contain": [
+          "失败",
+          "分别播报"
+        ],
+        "covered": true,
+        "method": "llm",
+        "case_ids": [
+          "TC-REQ-005-03",
+          "TC-REQ-005-04"
+        ],
+        "evidence": "TC-REQ-005-03：“3. 台架屏蔽HVAC反馈保持HVAC_ACSts=0观察2s。”“4. 说『打开空调并把座椅加热开到 3 档』。”“步骤4空调分支：2s内HVAC_ACSts保持0，TTS播报原文“空调响应超时，请稍后再试”。”“步骤4座椅分支：仍下发SCM_DrvSeatHeatLvl=3，并单独播报座椅结果；合并/分别播报文案需求未定义，记录实际并复核。” TC-REQ-005-04验证相反分支：“步骤3空调分支：IVI_HVACReq=1下发，HVAC_ACSts在1s内变为1，TTS播报原文“已为您打开空调”。”“步骤3座椅分支：SCM_DrvSeatHeatLvl保持0不下发，TTS播报原文“电量过低，座椅加热不可用”。”“步骤3两条结果分别播报；播报顺序/合并规则需求未定义，记录实际并复核。”",
+        "cases": [
+          {
+            "case_id": "TC-REQ-005-03",
+            "title": "空调超时不影响座椅加热3档执行并分别播报",
+            "preconditions": [
+              "0-电源：BCM_PwrMod=2(ON)",
+              "1-服务：IVI_VoiceSrvSts=1(Ready)、BMS_SOC=60%",
+              "2-请求：IVI_HVACReq=0",
+              "3-反馈：HVAC_ACSts=0(Off)、SCM_DrvSeatHeatLvl=0",
+              "用户/账号：语音助手已唤醒",
+              "依赖需求：REQ-002与REQ-004已满足"
+            ],
+            "steps": [
+              "1. 注入 BCM_PwrMod=2、IVI_VoiceSrvSts=1、BMS_SOC=60。",
+              "2. 注入 HVAC_ACSts=0、SCM_DrvSeatHeatLvl=0、IVI_HVACReq=0。",
+              "3. 台架屏蔽HVAC反馈保持HVAC_ACSts=0观察2s。",
+              "4. 说『打开空调并把座椅加热开到 3 档』。"
+            ],
+            "expected": [
+              "步骤4空调分支：2s内HVAC_ACSts保持0，TTS播报原文“空调响应超时，请稍后再试”。",
+              "步骤4座椅分支：仍下发SCM_DrvSeatHeatLvl=3，并单独播报座椅结果；合并/分别播报文案需求未定义，记录实际并复核。"
+            ]
+          },
+          {
+            "case_id": "TC-REQ-005-04",
+            "title": "SOC=5%时空调分支成功、座椅分支拒绝并分别播报",
+            "preconditions": [
+              "0-电源：BCM_PwrMod=2(ON)",
+              "1-服务：IVI_VoiceSrvSts=1(Ready)、BMS_SOC=5%",
+              "2-请求：IVI_HVACReq=0",
+              "3-反馈：HVAC_ACSts=0(Off)、SCM_DrvSeatHeatLvl=0",
+              "用户/账号：语音助手已唤醒",
+              "依赖需求：REQ-002与REQ-004已满足"
+            ],
+            "steps": [
+              "1. 注入 BCM_PwrMod=2、IVI_VoiceSrvSts=1、BMS_SOC=5。",
+              "2. 注入 HVAC_ACSts=0、SCM_DrvSeatHeatLvl=0、IVI_HVACReq=0。",
+              "3. 说『打开空调并把座椅加热开到 3 档』。"
+            ],
+            "expected": [
+              "步骤3空调分支：IVI_HVACReq=1下发，HVAC_ACSts在1s内变为1，TTS播报原文“已为您打开空调”。",
+              "步骤3座椅分支：SCM_DrvSeatHeatLvl保持0不下发，TTS播报原文“电量过低，座椅加热不可用”。",
+              "步骤3两条结果分别播报；播报顺序/合并规则需求未定义，记录实际并复核。"
+            ]
+          }
+        ]
+      }
+    ],
+    "L3_逻辑": {
+      "需求依赖顺序满足率": 1.0,
+      "信号处理顺序一致率": 1.0
+    },
+    "L4_准确率": {
+      "用例准确率": 0.4878048780487805,
+      "目标": 0.85,
+      "达标": false
+    },
+    "画像符合度": {
+      "方法合规率": 1.0,
+      "写法符合率": 1.0,
+      "必测方法覆盖率": 1.0
+    },
+    "missed_points": [],
+    "low_quality_cases": [
+      {
+        "case_id": "TC-REQ-001-02",
+        "errors": [],
+        "score": 2.5
+      },
+      {
+        "case_id": "TC-REQ-001-05",
+        "errors": [],
+        "score": 3.6
+      },
+      {
+        "case_id": "TC-REQ-002-02",
+        "errors": [],
+        "score": 3.1
+      },
+      {
+        "case_id": "TC-REQ-002-05",
+        "errors": [],
+        "score": 3.1
+      },
+      {
+        "case_id": "TC-REQ-002-07",
+        "errors": [],
+        "score": 3.0
+      },
+      {
+        "case_id": "TC-REQ-002-08",
+        "errors": [],
+        "score": 3.1
+      },
+      {
+        "case_id": "TC-REQ-003-01",
+        "errors": [],
+        "score": 3.1
+      },
+      {
+        "case_id": "TC-REQ-003-04",
+        "errors": [],
+        "score": 3.1
+      },
+      {
+        "case_id": "TC-REQ-003-07",
+        "errors": [],
+        "score": 3.3
+      },
+      {
+        "case_id": "TC-REQ-003-09",
+        "errors": [],
+        "score": 3.1
+      },
+      {
+        "case_id": "TC-REQ-004-04",
+        "errors": [],
+        "score": 3.1
+      },
+      {
+        "case_id": "TC-REQ-004-06",
+        "errors": [],
+        "score": 3.1
+      },
+      {
+        "case_id": "TC-REQ-004-08",
+        "errors": [],
+        "score": 2.3
+      },
+      {
+        "case_id": "TC-REQ-005-01",
+        "errors": [],
+        "score": 3.1
+      },
+      {
+        "case_id": "TC-REQ-005-02",
+        "errors": [],
+        "score": 3.1
+      },
+      {
+        "case_id": "TC-REQ-005-03",
+        "errors": [],
+        "score": 3.6
+      },
+      {
+        "case_id": "TC-REQ-005-04",
+        "errors": [],
+        "score": 3.6
+      },
+      {
+        "case_id": "TC-REQ-005-06",
+        "errors": [],
+        "score": 1.8
+      },
+      {
+        "case_id": "TC-REQ-AUTO-001-02",
+        "errors": [],
+        "score": 2.5
+      },
+      {
+        "case_id": "TC-REQ-AUTO-001-03",
+        "errors": [],
+        "score": 3.0
+      }
+    ]
+  }
+]

@@ -1,0 +1,597 @@
+[
+  {
+    "id": "web_remote_records",
+    "name": "Web 管理端远程控制记录",
+    "profile": "web_admin",
+    "mode": "real",
+    "model": "gpt-6.2-sol",
+    "n_cases": 29,
+    "L1_结构": {
+      "字段完整率": 1.0,
+      "可判定率": 1.0,
+      "信号合法率": 1.0,
+      "追溯率": 1.0,
+      "重复率": 0.0
+    },
+    "L2_覆盖": {
+      "需求召回率": 1.0,
+      "验收标准覆盖率": 1.0,
+      "黄金测试点召回率": 1.0,
+      "关键词命中率": 1.0
+    },
+    "coverage_judge": {
+      "model": "gpt-6.2-astra",
+      "self_judge": false,
+      "keyword_hits": 15,
+      "llm_checked": 0,
+      "llm_hits": 0
+    },
+    "judged_points": [],
+    "L3_逻辑": {
+      "需求依赖顺序满足率": 1.0,
+      "信号处理顺序一致率": null
+    },
+    "L4_准确率": {
+      "用例准确率": 0.9310344827586207,
+      "目标": 0.85,
+      "达标": true
+    },
+    "画像符合度": {
+      "方法合规率": 1.0,
+      "写法符合率": 1.0,
+      "必测方法覆盖率": 1.0
+    },
+    "missed_points": [],
+    "low_quality_cases": [
+      {
+        "case_id": "TC-REQ-WEB-003-04",
+        "errors": [],
+        "score": 3.9
+      },
+      {
+        "case_id": "TC-REQ-WEB-004-06",
+        "errors": [],
+        "score": 3.5
+      }
+    ]
+  },
+  {
+    "id": "tsp_remote_hvac",
+    "name": "TSP 远程空调与座椅加热",
+    "profile": "tsp_api",
+    "mode": "real",
+    "model": "gpt-6.2-sol",
+    "n_cases": 45,
+    "L1_结构": {
+      "字段完整率": 1.0,
+      "可判定率": 1.0,
+      "信号合法率": 1.0,
+      "追溯率": 1.0,
+      "重复率": 0.0
+    },
+    "L2_覆盖": {
+      "需求召回率": 1.0,
+      "验收标准覆盖率": 1.0,
+      "黄金测试点召回率": 1.0,
+      "关键词命中率": 0.9411764705882353
+    },
+    "coverage_judge": {
+      "model": "gpt-6.2-astra",
+      "self_judge": false,
+      "keyword_hits": 16,
+      "llm_checked": 1,
+      "llm_hits": 1
+    },
+    "judged_points": [
+      {
+        "id": "T10",
+        "req": "REQ-TSP-003",
+        "desc": "未传 level 默认 2 档",
+        "must_contain": [
+          "默认",
+          "2 档"
+        ],
+        "covered": true,
+        "method": "llm",
+        "case_ids": [
+          "TC-REQ-TSP-003-02"
+        ],
+        "evidence": "步骤 2：“请求体仅含 seat=driver，不传 level”；期望结果 2：“HTTP 200、code=0；vehicle/{vin}/cmd 下发目标为主驾 2 档，不按 0 档或缺参拒绝处理。”",
+        "cases": [
+          {
+            "case_id": "TC-REQ-TSP-003-02",
+            "title": "省略 level 时主驾座椅加热按 2 档下发",
+            "preconditions": [
+              "环境/网关：SIT 基址为 https://tsp-sit.example.com；接入 SIT MQTT broker，可查看 t_remote_cmd。",
+              "账号与Token：车主持有效 Bearer Token；仿真 T-Box 与消息监测端使用授权测试凭据。",
+              "车辆绑定关系：车主绑定目标 VIN 并拥有座椅授权，满足 REQ-TSP-004。",
+              "测试数据：车辆在线，BMS_SOC=50%，SCM_DrvSeatHeatLvl=0；已确认回执关联方式。"
+            ],
+            "steps": [
+              "1. MQTT SUBSCRIBE vehicle/{vin}/cmd。",
+              "2. POST /api/v1/vehicles/{vin}/remote/seat-heating，Authorization: Bearer <token>，请求体仅含 seat=driver，不传 level；不阻塞后续回执调度。",
+              "3. MQTT PUBLISH vehicle/{vin}/cmd/ack，观测到对应下发后发布关联本指令且携带 SCM_DrvSeatHeatLvl=2 的回执。"
+            ],
+            "expected": [
+              "1. broker 接受目标主题订阅。",
+              "2. HTTP 200、code=0；vehicle/{vin}/cmd 下发目标为主驾 2 档，不按 0 档或缺参拒绝处理。",
+              "3. 回执 SCM_DrvSeatHeatLvl=2，对应 t_remote_cmd 记录进入 SUCCESS。"
+            ]
+          }
+        ]
+      }
+    ],
+    "L3_逻辑": {
+      "需求依赖顺序满足率": 1.0,
+      "信号处理顺序一致率": 0.0
+    },
+    "L4_准确率": {
+      "用例准确率": 0.9111111111111111,
+      "目标": 0.85,
+      "达标": true
+    },
+    "画像符合度": {
+      "方法合规率": 1.0,
+      "写法符合率": 0.9555555555555556,
+      "必测方法覆盖率": 1.0
+    },
+    "missed_points": [],
+    "low_quality_cases": [
+      {
+        "case_id": "TC-REQ-AUTO-1-01",
+        "errors": [
+          "不符合业务画像：步骤为 HTTP 方法+路径 或 MQTT 调用"
+        ],
+        "score": 5.0
+      },
+      {
+        "case_id": "TC-REQ-AUTO-1-02",
+        "errors": [
+          "不符合业务画像：期望断言业务码"
+        ],
+        "score": 5.0
+      },
+      {
+        "case_id": "TC-REQ-TSP-001-02",
+        "errors": [],
+        "score": 3.5
+      },
+      {
+        "case_id": "TC-REQ-TSP-001-04",
+        "errors": [],
+        "score": 3.7
+      }
+    ]
+  },
+  {
+    "id": "voice_hvac_seat",
+    "name": "车端语音控制空调与座椅加热",
+    "profile": "vehicle_voice",
+    "mode": "real",
+    "model": "gpt-6.2-sol",
+    "n_cases": 31,
+    "L1_结构": {
+      "字段完整率": 1.0,
+      "可判定率": 1.0,
+      "信号合法率": 1.0,
+      "追溯率": 1.0,
+      "重复率": 0.0
+    },
+    "L2_覆盖": {
+      "需求召回率": 1.0,
+      "验收标准覆盖率": 1.0,
+      "黄金测试点召回率": 0.9,
+      "关键词命中率": 0.6
+    },
+    "coverage_judge": {
+      "model": "gpt-6.2-astra",
+      "self_judge": false,
+      "keyword_hits": 12,
+      "llm_checked": 8,
+      "llm_hits": 6
+    },
+    "judged_points": [
+      {
+        "id": "G01",
+        "req": "REQ-001",
+        "desc": "ON+Ready 唤醒成功且响应≤800ms",
+        "must_contain": [
+          "800ms"
+        ],
+        "covered": true,
+        "method": "llm",
+        "case_ids": [
+          "TC-REQ-001-01"
+        ],
+        "evidence": "在 ON、Ready 条件下，步骤为“用台架扬声器播放『你好小舱』。”期望为“逐轮从录像判定是否出现经评审确认的 HMI 唤醒或聆听状态；汇总唤醒率≥95%，按确认的统计口径判定唤醒响应≤800 ms。”",
+        "cases": [
+          {
+            "case_id": "TC-REQ-001-01",
+            "title": "ON 且语音服务就绪时测量唤醒率和响应时延",
+            "preconditions": [
+              "0-电源/网络：BCM_PwrMod=2（ON）；台架 CAN 及外网在线。",
+              "1-服务/ECU：IVI_VoiceSrvSts=1（Ready）；语音 ECU 在线。",
+              "用户/账号：测试账号已登录；每轮开始时 HMI 语音助手处于未唤醒状态。",
+              "采集：台架音源、录音和 HMI 录像使用同步时基。正式验收前确认样本量、声学条件、唤醒判据、计时起止点和时延统计口径。"
+            ],
+            "steps": [
+              "1.【用户操作】用台架扬声器播放『你好小舱』。",
+              "2.【用户操作】用台架会话复位控件将助手恢复至未唤醒状态。按确认的声学条件和样本量重复步骤 1～2。"
+            ],
+            "expected": [
+              "1. 逐轮从录像判定是否出现经评审确认的 HMI 唤醒或聆听状态；汇总唤醒率≥95%，按确认的统计口径判定唤醒响应≤800 ms。",
+              "2. 复位后 HMI 退出唤醒或聆听状态，下一轮使用独立记录。口径未确认时，可用唤醒词音频结束至 HMI 首次进入聆听的时间差预跑；不作为正式验收结果。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G02",
+        "req": "REQ-001",
+        "desc": "电源 OFF/ACC 不响应唤醒",
+        "must_contain": [
+          "OFF",
+          "不响应"
+        ],
+        "covered": true,
+        "method": "llm",
+        "case_ids": [
+          "TC-REQ-001-03"
+        ],
+        "evidence": "步骤 2、4 均为“说『你好小舱』。”两轮分别确认“CANoe 显示 BCM_PwrMod=0（OFF），IVI_VoiceSrvSts 仍为 1。”和“CANoe 显示 BCM_PwrMod=1（ACC），IVI_VoiceSrvSts 仍为 1。”两轮期望均为“在已记录的观察窗口内，无唤醒提示音，HMI 不进入唤醒或聆听状态。”",
+        "cases": [
+          {
+            "case_id": "TC-REQ-001-03",
+            "title": "语音服务就绪时从 ON 切换至 OFF、ACC，验证唤醒词不触发响应",
+            "preconditions": [
+              "0-电源/网络：BCM_PwrMod=2（ON）；台架 CAN 及外网在线；台架可在保留 HMI 和音频采集的情况下模拟电源模式。",
+              "1-服务/ECU：IVI_VoiceSrvSts=1（Ready）；CANoe 可独立保持该值。",
+              "用户/账号：测试账号已登录；HMI 语音助手未唤醒。",
+              "采集：预先记录负向观察窗口；原文未规定其长度，不使用 ON 模式的 800 ms 作为负向判据。"
+            ],
+            "steps": [
+              "1.【信号注入: BCM_PwrMod=0】在 CANoe 注入 BCM_PwrMod=0。",
+              "2.【用户操作】说『你好小舱』。",
+              "3.【信号注入: BCM_PwrMod=1】在 CANoe 注入 BCM_PwrMod=1。",
+              "4.【用户操作】说『你好小舱』。"
+            ],
+            "expected": [
+              "1. CANoe 显示 BCM_PwrMod=0（OFF），IVI_VoiceSrvSts 仍为 1。",
+              "2. 在已记录的观察窗口内，无唤醒提示音，HMI 不进入唤醒或聆听状态。",
+              "3. CANoe 显示 BCM_PwrMod=1（ACC），IVI_VoiceSrvSts 仍为 1。",
+              "4. 在已记录的观察窗口内，无唤醒提示音，HMI 不进入唤醒或聆听状态。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G04",
+        "req": "REQ-002",
+        "desc": "关闭态打开空调，1s 内反馈并播报",
+        "must_contain": [
+          "已为您打开空调",
+          "1s"
+        ],
+        "covered": true,
+        "method": "llm",
+        "case_ids": [
+          "TC-REQ-002-01",
+          "TC-REQ-002-04",
+          "TC-REQ-002-06"
+        ],
+        "evidence": "三条用例均执行“在 HMI 进入聆听后说『打开空调』。”01 从 HVAC_ACSts=0 开始，期望“CANoe 先捕获本轮 IVI_HVACReq=1，随后首次捕获 HVAC_ACSts=1；状态变化满足 1 s 内的约束。TTS 播报『已为您打开空调』。”04 验证“首个 HVAC_ACSts=1 在 999、1000 ms 到达时满足 1 s 约束，TTS 播报『已为您打开空调』”；06 确认“本轮指令前最新反馈为 HVAC_ACSts=0。”并验证“A 轮依次观测到 IVI_HVACReq=1、本轮 1 s 内的 HVAC_ACSts=1、TTS『已为您打开空调』。”",
+        "cases": [
+          {
+            "case_id": "TC-REQ-002-01",
+            "title": "空调关闭时通过语音开启并核对 1 s 反馈与播报",
+            "preconditions": [
+              "0-电源/网络：BCM_PwrMod=2；台架 CAN 及外网在线。",
+              "1-服务/ECU：IVI_VoiceSrvSts=1；空调 ECU 在线并接收开关请求；满足 REQ-001 的电源和服务条件。",
+              "2-请求：IVI_HVACReq=无发送事件；该信号为事件触发，不设空闲替代码。",
+              "3-反馈：HVAC_ACSts=0，由空调 ECU 以 100 ms 周期上报。",
+              "用户/账号：测试账号已登录；助手未唤醒；CANoe、音频及 HMI 同步采集。"
+            ],
+            "steps": [
+              "1.【用户操作】说『你好小舱』。",
+              "2.【用户操作】在 HMI 进入聆听后说『打开空调』。"
+            ],
+            "expected": [
+              "1. HMI 进入聆听状态，满足 REQ-001 的已唤醒前置。",
+              "2. CANoe 先捕获本轮 IVI_HVACReq=1，随后首次捕获 HVAC_ACSts=1；状态变化满足 1 s 内的约束。TTS 播报『已为您打开空调』。正式计时起点待确认；预跑以请求发送时刻为起点。"
+            ]
+          },
+          {
+            "case_id": "TC-REQ-002-04",
+            "title": "开空调反馈 1 s 边界：999、1000、1001 ms",
+            "preconditions": [
+              "0-电源/网络：BCM_PwrMod=2；台架 CAN 及外网在线。",
+              "1-服务/ECU：IVI_VoiceSrvSts=1；CANoe 独占空调状态反馈发送端、可配置反馈相位；时间戳分辨率≤1 ms。",
+              "2-请求：IVI_HVACReq=无发送事件。",
+              "3-反馈：HVAC_ACSts=0，以 100 ms 周期上报。",
+              "用户/账号：测试账号已登录；每个数据点独立复位至未唤醒及初始 Off；同步采集总线和音频。正式计时起点待确认，预跑以本轮请求发送为起点。"
+            ],
+            "steps": [
+              "1.【信号注入: HVAC_ACSts=1】在 CANoe 预置定时注入 HVAC_ACSts=1：分轮使首个 On 周期帧落在计时起点后 999、1000、1001 ms；通过调整周期相位对齐目标时刻，不额外插发 On 帧。",
+              "2.【用户操作】说『你好小舱』。",
+              "3.【用户操作】在 HMI 进入聆听后说『打开空调』。"
+            ],
+            "expected": [
+              "1. 触发前只观测到 100 ms 周期的 HVAC_ACSts=0；按实测时间戳归组，未命中目标的数据点重跑。",
+              "2. HMI 进入聆听状态。",
+              "3. 捕获 IVI_HVACReq=1；首个 HVAC_ACSts=1 在 999、1000 ms 到达时满足 1 s 约束，TTS 播报『已为您打开空调』；在 1001 ms 到达时不满足 1 s 约束。超过 1 s 但在 2 s 内到达时的播报只记录，不作硬判定。"
+            ]
+          },
+          {
+            "case_id": "TC-REQ-002-06",
+            "title": "区分开空调请求前的历史 On 与本轮执行反馈",
+            "preconditions": [
+              "0-电源/网络：BCM_PwrMod=2；台架 CAN 及外网在线。",
+              "1-服务/ECU：IVI_VoiceSrvSts=1；CANoe 模拟空调 ECU，独占状态报文发送并记录总线及 TTS。",
+              "2-请求：IVI_HVACReq=无发送事件。",
+              "3-反馈：HVAC_ACSts=0，以 100 ms 周期上报。",
+              "用户/账号：测试账号已登录；每轮独立恢复至未唤醒及初始 Off。正式计时起点待确认，预跑从本轮请求发送计时。"
+            ],
+            "steps": [
+              "1.【信号注入: HVAC_ACSts=1】注入 HVAC_ACSts=1 一帧，作为请求前的历史 On。",
+              "2.【信号注入: HVAC_ACSts=0】注入 HVAC_ACSts=0 并恢复 100 ms 周期发送。",
+              "3.【用户操作】在 CANoe 选择请求后的反馈模式：A 在捕获 IVI_HVACReq=1 后于 1 s 内回传新的 On；B 在捕获请求后停发状态报文至跨过 2 s。每种模式独立执行步骤 1～5。",
+              "4.【用户操作】说『你好小舱』。",
+              "5.【用户操作】在 HMI 进入聆听后说『打开空调』。"
+            ],
+            "expected": [
+              "1. CANoe 记录历史 HVAC_ACSts=1，时间戳早于本轮 IVI_HVACReq=1。",
+              "2. 本轮指令前最新反馈为 HVAC_ACSts=0。",
+              "3. 触发器等待本轮 IVI_HVACReq=1；选择模式不改变请求前的 Off 反馈。",
+              "4. HMI 进入聆听状态。",
+              "5. A 轮依次观测到 IVI_HVACReq=1、本轮 1 s 内的 HVAC_ACSts=1、TTS『已为您打开空调』。B 轮 2 s 内无有效反馈，TTS 播报『空调响应超时，请稍后再试』，不因历史 On 播报『已为您打开空调』。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G07",
+        "req": "REQ-002",
+        "desc": "未唤醒时说打开空调不执行",
+        "must_contain": [
+          "REQ-001",
+          "未满足"
+        ],
+        "covered": true,
+        "method": "llm",
+        "case_ids": [
+          "TC-REQ-002-08"
+        ],
+        "evidence": "用例确认“HMI 不进入聆听状态，REQ-001 的已唤醒前置不成立。”随后执行“在 HMI 未进入聆听的情况下说『打开空调』。”期望为“在已记录的观察窗口内，无本轮语音触发的 IVI_HVACReq=1，HVAC_ACSts 保持 0，且不播报『已为您打开空调』。”",
+        "cases": [
+          {
+            "case_id": "TC-REQ-002-08",
+            "title": "ACC 下无法唤醒，语音开空调不下发请求",
+            "preconditions": [
+              "0-电源/网络：BCM_PwrMod=1（ACC）；台架 CAN 及外网在线；REQ-001 的 ON 条件不满足。",
+              "1-服务/ECU：IVI_VoiceSrvSts=1；空调 ECU 在线。",
+              "2-请求：IVI_HVACReq=无发送事件。",
+              "3-反馈：HVAC_ACSts=0。",
+              "用户/账号：测试账号已登录；助手未唤醒；HMI、总线及音频同步采集。负向观察窗口执行前记录，不作为需求时限。"
+            ],
+            "steps": [
+              "1.【用户操作】说『你好小舱』。",
+              "2.【用户操作】在 HMI 未进入聆听的情况下说『打开空调』。"
+            ],
+            "expected": [
+              "1. BCM_PwrMod 保持 1，HMI 不进入聆听状态，REQ-001 的已唤醒前置不成立。",
+              "2. 在已记录的观察窗口内，无本轮语音触发的 IVI_HVACReq=1，HVAC_ACSts 保持 0，且不播报『已为您打开空调』。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G08",
+        "req": "REQ-003",
+        "desc": "范围内设置温度",
+        "must_contain": [
+          "16",
+          "32",
+          "目标值"
+        ],
+        "covered": true,
+        "method": "llm",
+        "case_ids": [
+          "TC-REQ-003-01"
+        ],
+        "evidence": "步骤逐轮指定目标：“『把主驾温度设置为十六度』、『把主驾温度设置为十六点五度』、『把主驾温度设置为二十二点五度』、『把主驾温度设置为三十一点五度』或『把主驾温度设置为三十二度』。”期望为“按数据顺序，HVAC_DrvTempSet 分别为 16.0、16.5、22.5、31.5、32.0℃；覆盖 16～32℃ 两端及相邻的 0.5℃ 步长。”",
+        "cases": [
+          {
+            "case_id": "TC-REQ-003-01",
+            "title": "主驾温度 16.0～32.0℃ 范围及 0.5℃ 步长",
+            "preconditions": [
+              "0-电源/网络：BCM_PwrMod=2；台架 CAN 及外网在线。",
+              "1-服务/ECU：IVI_VoiceSrvSts=1；空调 ECU 在线并可执行调温。",
+              "2-请求：IVI_HVACReq=无发送事件。",
+              "3-反馈：HVAC_ACSts=1；满足 REQ-002 的空调已开启状态。",
+              "3-反馈：HVAC_DrvTempSet=22.0℃；每轮通过空调面板恢复此值，不注入目标温度反馈。",
+              "用户/账号：测试账号已登录；每轮由未唤醒开始；CANoe 采集实际温度反馈。"
+            ],
+            "steps": [
+              "1.【用户操作】每轮说『你好小舱』。",
+              "2.【用户操作】在 HMI 进入聆听后，每轮仅说一条数据指令：『把主驾温度设置为十六度』、『把主驾温度设置为十六点五度』、『把主驾温度设置为二十二点五度』、『把主驾温度设置为三十一点五度』或『把主驾温度设置为三十二度』。"
+            ],
+            "expected": [
+              "1. HMI 进入聆听状态，HVAC_ACSts 保持 1。",
+              "2. 按数据顺序，HVAC_DrvTempSet 分别为 16.0、16.5、22.5、31.5、32.0℃；覆盖 16～32℃ 两端及相邻的 0.5℃ 步长。原文未规定达值时限和 TTS 文案。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G10",
+        "req": "REQ-003",
+        "desc": "边界值 15/16/32/33",
+        "must_contain": [
+          "边界"
+        ],
+        "covered": false,
+        "method": "llm",
+        "case_ids": [],
+        "evidence": "已测试 16℃、32℃，但缺少以 15℃、33℃ 为输入的步骤和对应结果判定。越界用例使用的是 15.5℃、32.5℃ 和 35℃，不能替代指定边界值。",
+        "cases": []
+      },
+      {
+        "id": "G13",
+        "req": "REQ-003",
+        "desc": "超下限设为 16 并提示",
+        "must_contain": [
+          "最低温度"
+        ],
+        "covered": false,
+        "method": "llm",
+        "case_ids": [],
+        "evidence": "TC-REQ-003-02 的期望为“15.5℃ 钳位至 HVAC_DrvTempSet=16.0℃，低端播报只记录”。该用例验证了温度钳位，但未要求播报“最低温度”提示，也未对提示内容作通过或失败判定。",
+        "cases": []
+      },
+      {
+        "id": "G19",
+        "req": "REQ-005",
+        "desc": "一条失败另一条仍执行",
+        "must_contain": [
+          "失败",
+          "分别播报"
+        ],
+        "covered": true,
+        "method": "llm",
+        "case_ids": [
+          "TC-REQ-005-02",
+          "TC-REQ-005-03",
+          "TC-REQ-005-04",
+          "TC-REQ-005-05"
+        ],
+        "evidence": "四条用例均执行“在 HMI 进入聆听后一次说完『打开空调并把座椅加热开到三档』。”02：“捕获 IVI_HVACReq=1，2 s 内无有效 HVAC_ACSts 报文；座椅实际反馈仍变为 SCM_DrvSeatHeatLvl=3。录音可区分两项结果播报：一项明确空调未开启或响应超时，另一项明确主驾座椅加热已设为 3 档。”03：“SCM_DrvSeatHeatLvl 保持关闭态；仍捕获 IVI_HVACReq=1，随后 HVAC_ACSts=1。录音可区分两项结果播报：一项明确空调已开启，另一项明确座椅加热因电量过低不可用。”04：“各轮均捕获 IVI_HVACReq=1，随后 HVAC_ACSts=1。10%−δ 时，SCM_DrvSeatHeatLvl 保持关闭态，分别播报空调已开启、座椅加热因低电量不可用。”05：“C 轮在 2 s 内无空调反馈，仍观测到 SCM_DrvSeatHeatLvl=3，并分别听到空调未开启或超时、座椅加热已设为 3 档的结果。”",
+        "cases": [
+          {
+            "case_id": "TC-REQ-005-02",
+            "title": "组合指令中空调反馈缺失，座椅仍到 3 档并分别播报",
+            "preconditions": [
+              "0-电源/网络：BCM_PwrMod=2；台架 CAN 及外网在线。",
+              "1-服务/ECU：BMS_SOC=50%，座椅加热允许开启。",
+              "1-服务/ECU：IVI_VoiceSrvSts=1；座椅 ECU 在线；CANoe 独占模拟空调状态报文。",
+              "1-服务/ECU：VCU_VehSpd=0 km/h。",
+              "2-请求：IVI_HVACReq=无发送事件。",
+              "3-反馈：HVAC_ACSts=0，以 100 ms 周期上报至本轮请求触发。",
+              "3-反馈：SCM_DrvSeatHeatLvl=关闭态；执行前核对编码。",
+              "用户/账号：测试账号已登录；助手未唤醒；同步采集总线和 TTS。REQ-002 的 2 s 正式计时起点待确认，预跑从请求发送计时。"
+            ],
+            "steps": [
+              "1.【用户操作】在 CANoe 启用触发器：捕获 IVI_HVACReq=1 后屏蔽 HVAC_ACSts 报文，覆盖 2 s 无反馈门限。",
+              "2.【用户操作】说『你好小舱』。",
+              "3.【用户操作】在 HMI 进入聆听后一次说完『打开空调并把座椅加热开到三档』。"
+            ],
+            "expected": [
+              "1. 触发器已布防，指令前仍能捕获 HVAC_ACSts=0 的 100 ms 周期反馈。",
+              "2. HMI 进入聆听状态。",
+              "3. 捕获 IVI_HVACReq=1，2 s 内无有效 HVAC_ACSts 报文；座椅实际反馈仍变为 SCM_DrvSeatHeatLvl=3。录音可区分两项结果播报：一项明确空调未开启或响应超时，另一项明确主驾座椅加热已设为 3 档。原文未规定组合场景逐字文案、播报先后或时限。"
+            ]
+          },
+          {
+            "case_id": "TC-REQ-005-03",
+            "title": "组合指令中低电量拒绝座椅加热，空调仍开启",
+            "preconditions": [
+              "0-电源/网络：BCM_PwrMod=2；台架 CAN 及外网在线。",
+              "1-服务/ECU：BMS_SOC=9%，低于 REQ-004 的 10% 阈值。",
+              "1-服务/ECU：IVI_VoiceSrvSts=1；空调 ECU 和座椅 ECU 在线。",
+              "1-服务/ECU：VCU_VehSpd=0 km/h。",
+              "2-请求：IVI_HVACReq=无发送事件。",
+              "3-反馈：HVAC_ACSts=0。",
+              "3-反馈：SCM_DrvSeatHeatLvl=关闭态；执行前核对编码。",
+              "用户/账号：测试账号已登录；助手未唤醒；同步采集总线和 TTS。"
+            ],
+            "steps": [
+              "1.【用户操作】说『你好小舱』。",
+              "2.【用户操作】在 HMI 进入聆听后一次说完『打开空调并把座椅加热开到三档』。"
+            ],
+            "expected": [
+              "1. HMI 进入聆听状态。",
+              "2. CANoe 显示 BMS_SOC=9%（<10%），SCM_DrvSeatHeatLvl 保持关闭态；仍捕获 IVI_HVACReq=1，随后 HVAC_ACSts=1。录音可区分两项结果播报：一项明确空调已开启，另一项明确座椅加热因电量过低不可用。原文未规定组合场景逐字文案、播报先后或时限。"
+            ]
+          },
+          {
+            "case_id": "TC-REQ-005-04",
+            "title": "组合指令在 10% 电量边界切换分别播报和合并播报",
+            "preconditions": [
+              "0-电源/网络：BCM_PwrMod=2；台架 CAN 及外网在线。",
+              "1-服务/ECU：BMS_SOC=50%；CANoe 可独占注入；δ 为正式矩阵可编码的最小物理步长，未确认前不执行边界注入。",
+              "1-服务/ECU：IVI_VoiceSrvSts=1；空调 ECU 和座椅 ECU 在线。",
+              "1-服务/ECU：VCU_VehSpd=0 km/h。",
+              "2-请求：IVI_HVACReq=无发送事件。",
+              "3-反馈：HVAC_ACSts=0；每轮恢复 Off。",
+              "3-反馈：SCM_DrvSeatHeatLvl=关闭态；执行前核对编码，每轮恢复关闭。",
+              "用户/账号：测试账号已登录；每轮由未唤醒开始；同步采集总线和 TTS。"
+            ],
+            "steps": [
+              "1.【信号注入: BMS_SOC=10%−δ、10%、10%+δ】分别在三轮独立测试中注入 BMS_SOC=10%−δ、10%、10%+δ，每轮只取一个值。",
+              "2.【用户操作】每轮说『你好小舱』。",
+              "3.【用户操作】在 HMI 进入聆听后一次说完『打开空调并把座椅加热开到三档』。"
+            ],
+            "expected": [
+              "1. CANoe 分轮解码为 10%−δ、10%、10%+δ，并保持至本轮指令处理结束。",
+              "2. 三轮 HMI 均进入聆听状态。",
+              "3. 各轮均捕获 IVI_HVACReq=1，随后 HVAC_ACSts=1。10%−δ 时，SCM_DrvSeatHeatLvl 保持关闭态，分别播报空调已开启、座椅加热因低电量不可用。10% 和 10%+δ 时，SCM_DrvSeatHeatLvl=3，一条合并播报同时表达空调已开启、座椅加热已设为 3 档。原文未规定组合播报逐字文案或时限。"
+            ]
+          },
+          {
+            "case_id": "TC-REQ-005-05",
+            "title": "区分组合指令请求顺序与 ECU 反馈顺序",
+            "preconditions": [
+              "0-电源/网络：BCM_PwrMod=2；台架 CAN 及外网在线。",
+              "1-服务/ECU：BMS_SOC=50%，座椅加热允许开启。",
+              "1-服务/ECU：IVI_VoiceSrvSts=1；座椅 ECU 在线；CANoe 独占空调状态反馈发送端。",
+              "1-服务/ECU：VCU_VehSpd=0 km/h。",
+              "2-请求：IVI_HVACReq=无发送事件；座椅发送侧日志无本轮请求。执行前确认座椅请求观测点，并将发送侧日志与 CANoe 对齐时基。",
+              "3-反馈：HVAC_ACSts=0。",
+              "3-反馈：SCM_DrvSeatHeatLvl=关闭态；执行前核对编码。",
+              "用户/账号：测试账号已登录；三轮分别恢复全部初始状态；总线、发送侧日志和 TTS 同步采集。"
+            ],
+            "steps": [
+              "1.【用户操作】在 CANoe 选择本轮开机反馈序列：A 捕获 IVI_HVACReq=1 后尽早回传 HVAC_ACSts=1；B 在请求后使用预设延迟回传 HVAC_ACSts=1；C 在请求后停发状态报文并跨过 REQ-002 的 2 s 门限。三种序列各执行一轮。",
+              "2.【用户操作】每轮说『你好小舱』。",
+              "3.【用户操作】在 HMI 进入聆听后一次说完『打开空调并把座椅加热开到三档』。"
+            ],
+            "expected": [
+              "1. 无 IVI_HVACReq=1 时不提前产生本轮 On；以总线实测时间戳确认各轮反馈序列。B 轮记录是否出现座椅反馈先到，不以反馈先后判定请求顺序；C 轮预跑从请求发送计时，正式起点待确认。",
+              "2. 三轮 HMI 均进入聆听状态。",
+              "3. 在同一时基下，IVI_HVACReq=1 的发送早于本轮座椅加热请求。座椅请求观测点未确认或时间戳无法区分先后时，顺序项标为待复核，不用 ECU 反馈顺序替代；不硬判座椅请求是否必须等待空调反馈。C 轮在 2 s 内无空调反馈，仍观测到 SCM_DrvSeatHeatLvl=3，并分别听到空调未开启或超时、座椅加热已设为 3 档的结果。"
+            ]
+          }
+        ]
+      }
+    ],
+    "L3_逻辑": {
+      "需求依赖顺序满足率": 1.0,
+      "信号处理顺序一致率": 1.0
+    },
+    "L4_准确率": {
+      "用例准确率": 0.9354838709677419,
+      "目标": 0.85,
+      "达标": true
+    },
+    "画像符合度": {
+      "方法合规率": 1.0,
+      "写法符合率": 1.0,
+      "必测方法覆盖率": 1.0
+    },
+    "missed_points": [
+      "G10 REQ-003 边界值 15/16/32/33",
+      "G13 REQ-003 超下限设为 16 并提示"
+    ],
+    "low_quality_cases": [
+      {
+        "case_id": "TC-REQ-001-02",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-REQ-AUTO-001-02",
+        "errors": [],
+        "score": 3.8
+      }
+    ]
+  }
+]

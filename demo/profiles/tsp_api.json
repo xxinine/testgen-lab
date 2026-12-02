@@ -1,0 +1,71 @@
+{
+  "id": "tsp_api",
+  "name": "TSP 云端接口",
+  "domain": "non-embedded",
+  "doc_types": [
+    "API"
+  ],
+  "test_methods": [
+    "正常请求",
+    "参数校验",
+    "鉴权/越权",
+    "幂等",
+    "并发",
+    "异常码",
+    "上下游依赖失败"
+  ],
+  "precondition_template": [
+    "环境/网关",
+    "账号与Token",
+    "车辆绑定关系",
+    "测试数据"
+  ],
+  "step_style": "每步为一次HTTP/MQTT调用：方法+路径+关键参数",
+  "expected_style": "状态码 + 业务码 + 关键字段断言 + 数据库/消息状态",
+  "required_fields": [
+    "case_id",
+    "title",
+    "req_ids",
+    "priority",
+    "test_method",
+    "preconditions",
+    "steps",
+    "expected"
+  ],
+  "priority_rule": "鉴权/远控安全=P0；主流程=P1；参数异常=P2",
+  "export_format": "meter_sphere",
+  "focus": "接口契约与安全：账号/Token/车辆绑定前置 → HTTP/MQTT 调用 → 状态码 + 业务码 + 数据落库",
+  "must_cover_methods": [
+    "鉴权/越权"
+  ],
+  "conformance": [
+    {
+      "field": "preconditions",
+      "pattern": "[Tt]oken|令牌",
+      "desc": "前置条件包含账号与 Token"
+    },
+    {
+      "field": "preconditions",
+      "pattern": "绑定|VIN",
+      "desc": "前置条件包含车辆绑定关系"
+    },
+    {
+      "field": "steps",
+      "pattern": "\\b(GET|POST|PUT|PATCH|DELETE)\\s+/|MQTT",
+      "desc": "步骤为 HTTP 方法+路径 或 MQTT 调用"
+    },
+    {
+      "field": "expected",
+      "pattern": "HTTP\\s*\\d{3}|状态码\\s*\\d{3}",
+      "desc": "期望断言 HTTP 状态码"
+    },
+    {
+      "field": "expected",
+      "pattern": "code\\s*=|业务码",
+      "desc": "期望断言业务码"
+    }
+  ],
+  "extra_rules": [
+    "每个接口至少覆盖一个鉴权失败用例"
+  ]
+}

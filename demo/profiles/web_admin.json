@@ -1,0 +1,62 @@
+{
+  "id": "web_admin",
+  "name": "Web 管理端",
+  "domain": "non-embedded",
+  "doc_types": [
+    "WEB"
+  ],
+  "test_methods": [
+    "正常功能",
+    "表单校验",
+    "权限",
+    "列表/分页/筛选",
+    "兼容性",
+    "异常提示"
+  ],
+  "precondition_template": [
+    "浏览器/环境",
+    "登录角色",
+    "测试数据"
+  ],
+  "step_style": "页面路径 + 控件 + 操作",
+  "expected_style": "页面提示文案、列表数据、接口返回",
+  "required_fields": [
+    "case_id",
+    "title",
+    "req_ids",
+    "priority",
+    "test_method",
+    "preconditions",
+    "steps",
+    "expected"
+  ],
+  "priority_rule": "权限/数据安全=P0；主流程=P1；校验=P2；UI=P3",
+  "export_format": "meter_sphere",
+  "focus": "页面与权限：浏览器/登录角色前置 → 页面路径+控件操作 → 提示文案/列表数据/接口返回",
+  "must_cover_methods": [
+    "权限"
+  ],
+  "conformance": [
+    {
+      "field": "preconditions",
+      "pattern": "角色|账号|登录",
+      "desc": "前置条件包含登录角色"
+    },
+    {
+      "field": "preconditions",
+      "pattern": "浏览器|Chrome|Edge",
+      "desc": "前置条件包含浏览器/环境"
+    },
+    {
+      "field": "steps",
+      "pattern": "【[^】]+】",
+      "desc": "步骤用【页面/控件】标明操作对象"
+    },
+    {
+      "field": "expected",
+      "pattern": "提示|列表|显示|页面|接口|按钮",
+      "desc": "期望为提示文案 / 列表数据 / 接口返回"
+    }
+  ],
+  "extra_rules": []
+}

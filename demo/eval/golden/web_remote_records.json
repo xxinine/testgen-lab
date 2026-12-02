@@ -1,0 +1,149 @@
+{
+  "id": "web_remote_records",
+  "name": "Web 管理端远程控制记录",
+  "desc": "管理端页面说明：记录查询、设温指令详情、角色权限与 VIN 脱敏、导出",
+  "profile": "web_admin",
+  "inputs": [
+    "samples/管理端页面说明_远程控制记录管理.md"
+  ],
+  "golden_requirements": [
+    "REQ-WEB-001",
+    "REQ-WEB-002",
+    "REQ-WEB-003",
+    "REQ-WEB-004"
+  ],
+  "golden_req_order_constraints": [
+    [
+      "REQ-WEB-001",
+      "REQ-WEB-004"
+    ]
+  ],
+  "golden_signal_orders": {},
+  "golden_points": [
+    {
+      "id": "E01",
+      "req": "REQ-WEB-001",
+      "desc": "VIN 不足 6 位提示",
+      "must_contain": [
+        "至少 6 位"
+      ]
+    },
+    {
+      "id": "E02",
+      "req": "REQ-WEB-001",
+      "desc": "下发时间跨度超过 90 天提示且不查询",
+      "must_contain": [
+        "90 天"
+      ]
+    },
+    {
+      "id": "E03",
+      "req": "REQ-WEB-001",
+      "desc": "默认倒序、每页 20 条、总条数与接口 total 一致",
+      "must_contain": [
+        "20 条"
+      ]
+    },
+    {
+      "id": "E04",
+      "req": "REQ-WEB-001",
+      "desc": "无匹配数据显示“暂无数据”",
+      "must_contain": [
+        "暂无数据"
+      ]
+    },
+    {
+      "id": "E05",
+      "req": "REQ-WEB-002",
+      "desc": "详情展示车端回执信号值",
+      "must_contain": [
+        "HVAC_DrvTempSet"
+      ]
+    },
+    {
+      "id": "E06",
+      "req": "REQ-WEB-002",
+      "desc": "组合指令按顺序展示：开空调 → 设置温度",
+      "must_contain": [
+        "开空调",
+        "设置温度"
+      ]
+    },
+    {
+      "id": "E07",
+      "req": "REQ-WEB-002",
+      "desc": "超时记录失败原因含 50401",
+      "must_contain": [
+        "50401"
+      ]
+    },
+    {
+      "id": "E08",
+      "req": "REQ-WEB-002",
+      "desc": "超范围被拒绝记录失败原因含 40002",
+      "must_contain": [
+        "40002"
+      ]
+    },
+    {
+      "id": "E09",
+      "req": "REQ-WEB-003",
+      "desc": "客服角色 VIN 脱敏（前 3 位 + **** + 后 4 位）",
+      "must_contain": [
+        "****"
+      ]
+    },
+    {
+      "id": "E10",
+      "req": "REQ-WEB-003",
+      "desc": "客服角色不显示【导出】按钮",
+      "must_contain": [
+        "客服",
+        "导出"
+      ]
+    },
+    {
+      "id": "E11",
+      "req": "REQ-WEB-003",
+      "desc": "无菜单权限直接访问 URL 显示 403",
+      "must_contain": [
+        "403",
+        "无权限访问"
+      ]
+    },
+    {
+      "id": "E12",
+      "req": "REQ-WEB-004",
+      "desc": "导出超过 10000 条提示且不生成文件",
+      "must_contain": [
+        "10000"
+      ]
+    },
+    {
+      "id": "E13",
+      "req": "REQ-WEB-004",
+      "desc": "导出写入审计日志",
+      "must_contain": [
+        "审计日志"
+      ]
+    },
+    {
+      "id": "E15",
+      "req": "REQ-WEB-001",
+      "desc": "时间跨度恰好 90 天可查询（边界，需推导）",
+      "must_contain": [
+        "90 天",
+        "边界"
+      ]
+    },
+    {
+      "id": "E16",
+      "req": "REQ-WEB-004",
+      "desc": "导出恰好 10000 条可导出（边界，需推导）",
+      "must_contain": [
+        "10000",
+        "边界"
+      ]
+    }
+  ]
+}

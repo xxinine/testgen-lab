@@ -1,0 +1,357 @@
+[
+  {
+    "id": "web_remote_records",
+    "name": "Web 管理端远程控制记录",
+    "profile": "web_admin",
+    "mode": "mock",
+    "model": "rule-engine(mock)",
+    "n_cases": 21,
+    "L1_结构": {
+      "字段完整率": 1.0,
+      "可判定率": 1.0,
+      "信号合法率": 1.0,
+      "追溯率": 1.0,
+      "重复率": 0.0
+    },
+    "L2_覆盖": {
+      "需求召回率": 1.0,
+      "验收标准覆盖率": 1.0,
+      "黄金测试点召回率": 0.8666666666666667,
+      "关键词命中率": 0.8666666666666667
+    },
+    "coverage_judge": {
+      "model": "gpt-6.2-astra",
+      "self_judge": false,
+      "keyword_hits": 13,
+      "llm_checked": 2,
+      "llm_hits": 0
+    },
+    "judged_points": [
+      {
+        "id": "E15",
+        "req": "REQ-WEB-001",
+        "desc": "时间跨度恰好 90 天可查询（边界，需推导）",
+        "must_contain": [
+          "90 天",
+          "边界"
+        ],
+        "covered": false,
+        "method": "llm",
+        "case_ids": [],
+        "evidence": "TC-Web 管理端-001-02 仅提到跨度超过 90 天时应拒绝查询。没有用例将【下发时间】跨度设为恰好 90 天、点击【查询】并验证查询成功返回。",
+        "cases": []
+      },
+      {
+        "id": "E16",
+        "req": "REQ-WEB-004",
+        "desc": "导出恰好 10000 条可导出（边界，需推导）",
+        "must_contain": [
+          "10000",
+          "边界"
+        ],
+        "covered": false,
+        "method": "llm",
+        "case_ids": [],
+        "evidence": "TC-Web 管理端-004-02 仅提到超过 10000 条时不生成文件。没有用例在筛选结果恰好为 10000 条时点击【导出】，并验证成功生成含 10000 条记录的文件。",
+        "cases": []
+      }
+    ],
+    "L3_逻辑": {
+      "需求依赖顺序满足率": 1.0,
+      "信号处理顺序一致率": null
+    },
+    "L4_准确率": {
+      "用例准确率": 0.7142857142857143,
+      "目标": 0.85,
+      "达标": false
+    },
+    "画像符合度": {
+      "方法合规率": 1.0,
+      "写法符合率": 1.0,
+      "必测方法覆盖率": 1.0
+    },
+    "missed_points": [
+      "E15 REQ-WEB-001 时间跨度恰好 90 天可查询（边界，需推导）",
+      "E16 REQ-WEB-004 导出恰好 10000 条可导出（边界，需推导）"
+    ],
+    "low_quality_cases": [
+      {
+        "case_id": "TC-Web 管理端-001-05",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-Web 管理端-002-05",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-Web 管理端-002-06",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-Web 管理端-003-05",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-Web 管理端-004-04",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-Web 管理端-004-05",
+        "errors": [],
+        "score": 3.8
+      }
+    ]
+  },
+  {
+    "id": "tsp_remote_hvac",
+    "name": "TSP 远程空调与座椅加热",
+    "profile": "tsp_api",
+    "mode": "mock",
+    "model": "rule-engine(mock)",
+    "n_cases": 33,
+    "L1_结构": {
+      "字段完整率": 1.0,
+      "可判定率": 1.0,
+      "信号合法率": 1.0,
+      "追溯率": 1.0,
+      "重复率": 0.12121212121212122
+    },
+    "L2_覆盖": {
+      "需求召回率": 1.0,
+      "验收标准覆盖率": 1.0,
+      "黄金测试点召回率": 0.9411764705882353,
+      "关键词命中率": 0.9411764705882353
+    },
+    "coverage_judge": {
+      "model": "gpt-6.2-astra",
+      "self_judge": false,
+      "keyword_hits": 16,
+      "llm_checked": 1,
+      "llm_hits": 0
+    },
+    "judged_points": [
+      {
+        "id": "T08",
+        "req": "REQ-TSP-002",
+        "desc": "温度边界按 0.5 步长取值：15.5 / 32.5 被拒绝（需推导，原文未直接给出）",
+        "must_contain": [
+          "15.5",
+          "32.5"
+        ],
+        "covered": false,
+        "method": "llm",
+        "case_ids": [],
+        "evidence": "边界用例列出的越界值是 15℃ 和 33℃；通用越界用例只写明“value 超出 16~32 时”。没有用例分别以 15.5℃ 和 32.5℃ 发起请求并验证两次请求均被拒绝。",
+        "cases": []
+      }
+    ],
+    "L3_逻辑": {
+      "需求依赖顺序满足率": 1.0,
+      "信号处理顺序一致率": 1.0
+    },
+    "L4_准确率": {
+      "用例准确率": 0.6060606060606061,
+      "目标": 0.85,
+      "达标": false
+    },
+    "画像符合度": {
+      "方法合规率": 1.0,
+      "写法符合率": 1.0,
+      "必测方法覆盖率": 1.0
+    },
+    "missed_points": [
+      "T08 REQ-TSP-002 温度边界按 0.5 步长取值：15.5 / 32.5 被拒绝（需推导，原文未直接给出）"
+    ],
+    "low_quality_cases": [
+      {
+        "case_id": "TC-TSP-001-06",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-TSP-002-02",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-TSP-002-04",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-TSP-002-05",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-TSP-002-08",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-TSP-002-09",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-TSP-002-10",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-TSP-003-02",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-TSP-003-05",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-TSP-003-07",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-TSP-004-04",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-TSP-005-05",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-TSP-005-06",
+        "errors": [],
+        "score": 3.8
+      }
+    ]
+  },
+  {
+    "id": "voice_hvac_seat",
+    "name": "车端语音控制空调与座椅加热",
+    "profile": "vehicle_voice",
+    "mode": "mock",
+    "model": "rule-engine(mock)",
+    "n_cases": 24,
+    "L1_结构": {
+      "字段完整率": 1.0,
+      "可判定率": 1.0,
+      "信号合法率": 1.0,
+      "追溯率": 1.0,
+      "重复率": 0.0
+    },
+    "L2_覆盖": {
+      "需求召回率": 1.0,
+      "验收标准覆盖率": 1.0,
+      "黄金测试点召回率": 0.9,
+      "关键词命中率": 0.9
+    },
+    "coverage_judge": {
+      "model": "gpt-6.2-astra",
+      "self_judge": false,
+      "keyword_hits": 18,
+      "llm_checked": 2,
+      "llm_hits": 0
+    },
+    "judged_points": [
+      {
+        "id": "G13",
+        "req": "REQ-003",
+        "desc": "超下限设为 16 并提示",
+        "must_contain": [
+          "最低温度"
+        ],
+        "covered": false,
+        "method": "llm",
+        "case_ids": [],
+        "evidence": "TC-003-02 仅列出边界值 15，未验证请求 15℃ 时将 HVAC_DrvTempSet 设为 16℃ 并播报最低温度提示。TC-003-03 的提示仅针对超上限场景。",
+        "cases": []
+      },
+      {
+        "id": "G20",
+        "req": "REQ-004",
+        "desc": "SOC 边界 9%/10%",
+        "must_contain": [
+          "10%",
+          "边界"
+        ],
+        "covered": false,
+        "method": "llm",
+        "case_ids": [],
+        "evidence": "TC-004-04 虽写明 SOC < 10% 时拒绝开启，但前置值为 BMS_SOC = 50，步骤未改变 SOC。没有用例分别在 9% 和 10% 时请求开启座椅加热，验证 9% 时拒绝并提示、10% 时允许开启。",
+        "cases": []
+      }
+    ],
+    "L3_逻辑": {
+      "需求依赖顺序满足率": 1.0,
+      "信号处理顺序一致率": 1.0
+    },
+    "L4_准确率": {
+      "用例准确率": 0.6666666666666666,
+      "目标": 0.85,
+      "达标": false
+    },
+    "画像符合度": {
+      "方法合规率": 1.0,
+      "写法符合率": 0.9583333333333334,
+      "必测方法覆盖率": 1.0
+    },
+    "missed_points": [
+      "G13 REQ-003 超下限设为 16 并提示",
+      "G20 REQ-004 SOC 边界 9%/10%"
+    ],
+    "low_quality_cases": [
+      {
+        "case_id": "TC-001-02",
+        "errors": [
+          "不符合业务画像：期望可观测：信号值 / TTS 播报 / 时间约束"
+        ],
+        "score": 4.4
+      },
+      {
+        "case_id": "TC-003-02",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-003-06",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-003-07",
+        "errors": [],
+        "score": 3.4
+      },
+      {
+        "case_id": "TC-004-03",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-004-06",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-005-03",
+        "errors": [],
+        "score": 3.8
+      },
+      {
+        "case_id": "TC-005-04",
+        "errors": [],
+        "score": 3.8
+      }
+    ]
+  }
+]
